@@ -1,0 +1,271 @@
+/* ===============================
+   SongGrid Styles
+================================ */
+
+.songgrid-root {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.songgrid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding-bottom: 100px;
+}
+
+/* Individual Card */
+.songgrid-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.songgrid-card:hover {
+  background: rgba(168, 85, 247, 0.1);
+  transform: translateY(-4px);
+  z-index: 100;
+}
+
+.songgrid-card.active {
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.songgrid-card-inner {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.songgrid-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.songgrid-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.songgrid-card:hover .songgrid-overlay {
+  opacity: 1;
+}
+
+.songgrid-play-btn {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+}
+
+.songgrid-play-btn:hover {
+  transform: scale(1.1);
+}
+
+.songgrid-info {
+  padding: 12px 4px 4px;
+}
+
+.songgrid-title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.songgrid-title.playing {
+  color: #a855f7;
+}
+
+.songgrid-artist {
+  color: #9ca3af;
+  font-size: 13px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Actions */
+.songgrid-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.songgrid-remove-btn {
+  background: rgba(239, 68, 68, 0.8);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s;
+  color: #fff;
+}
+
+.songgrid-card:hover .songgrid-remove-btn {
+  opacity: 1;
+}
+
+.songgrid-remove-btn:hover {
+  background: #ef4444;
+  transform: scale(1.1);
+}
+
+.songgrid-playlist-menu-wrapper {
+  position: relative;
+}
+
+.songgrid-playlist-btn {
+  background: rgba(168, 85, 247, 0.8);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s;
+  color: #fff;
+}
+
+.songgrid-card:hover .songgrid-playlist-btn {
+  opacity: 1;
+}
+
+.songgrid-playlist-btn:hover {
+  background: #a855f7;
+  transform: scale(1.1);
+}
+
+.playlist-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  min-width: 180px;
+  max-width: 250px;
+  max-height: 250px;
+  overflow-y: auto;
+  background: rgba(20, 20, 30, 0.98);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+  backdrop-filter: blur(10px);
+}
+
+.playlist-dropdown-header {
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(168, 85, 247, 0.95);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.playlist-dropdown-empty {
+  padding: 12px;
+  font-size: 13px;
+  color: rgba(156, 163, 175, 0.8);
+  text-align: center;
+}
+
+.playlist-dropdown-item {
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-dropdown-item:hover {
+  background: rgba(168, 85, 247, 0.2);
+}
+
+/* Empty State */
+.songgrid-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  gap: 16px;
+  color: #6b7280;
+}
+
+.songgrid-empty p {
+  font-size: 18px;
+  font-weight: 500;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.songgrid-empty span {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .songgrid-container {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .songgrid-container {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+  }
+
+  .songgrid-root {
+    padding: 4px;
+  }
+
+  .songgrid-card {
+    padding: 8px;
+  }
+}

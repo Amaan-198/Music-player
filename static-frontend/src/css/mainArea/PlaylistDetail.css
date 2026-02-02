@@ -1,0 +1,351 @@
+/* ===============================
+   PlaylistDetail Styles
+================================ */
+
+.playlistdetail-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* Header */
+.playlistdetail-header {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.playlistdetail-back-btn {
+  background: transparent;
+  border: none;
+  color: rgba(168, 85, 247, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.playlistdetail-back-btn:hover {
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+}
+
+.playlistdetail-info {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.playlistdetail-cover {
+  width: 180px;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.playlistdetail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlistdetail-cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(168, 85, 247, 0.1);
+}
+
+.playlistdetail-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.playlistdetail-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.playlistdetail-description {
+  font-size: 14px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.playlistdetail-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(168, 85, 247, 0.8);
+  font-weight: 500;
+}
+
+.playlistdetail-public-badge {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.playlistdetail-play-btn {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 32px;
+  border-radius: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+}
+
+.playlistdetail-play-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+}
+
+/* Songs Section */
+.playlistdetail-songs {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  overflow-y: auto;
+  backdrop-filter: blur(10px);
+}
+
+.playlistdetail-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+  font-size: 14px;
+}
+
+.playlistdetail-table thead tr {
+  border-bottom: 2px solid rgba(168, 85, 247, 0.35);
+}
+
+.playlistdetail-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: rgba(168, 85, 247, 0.95);
+  position: sticky;
+  top: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 10;
+}
+
+.playlistdetail-table .th-index {
+  width: 60px;
+  text-align: center;
+}
+
+.playlistdetail-table .th-duration {
+  width: 120px;
+  text-align: right;
+}
+
+.playlistdetail-table .th-actions {
+  width: 80px;
+}
+
+.playlistdetail-row {
+  height: 56px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.2s;
+}
+
+.playlistdetail-row:hover {
+  background: rgba(168, 85, 247, 0.1);
+}
+
+.playlistdetail-row.active {
+  background: rgba(168, 85, 247, 0.15);
+}
+
+.playlistdetail-table td {
+  padding: 8px 16px;
+  vertical-align: middle;
+}
+
+.playlistdetail-table .td-index {
+  text-align: center;
+  position: relative;
+}
+
+.song-number {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.playlistdetail-row:hover .song-number {
+  display: none;
+}
+
+.song-play-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.playlistdetail-row:hover .song-play-btn,
+.playlistdetail-row.active .song-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playlistdetail-row.active .song-number {
+  display: none;
+}
+
+.song-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.song-cover {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.song-name {
+  color: #fff;
+  font-weight: 500;
+}
+
+.song-name.playing {
+  color: #a855f7;
+}
+
+.playlistdetail-table .td-duration {
+  text-align: right;
+  color: #9ca3af;
+}
+
+.playlistdetail-table .td-actions {
+  text-align: right;
+}
+
+.song-remove-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  opacity: 0;
+}
+
+.playlistdetail-row:hover .song-remove-btn {
+  opacity: 1;
+}
+
+.song-remove-btn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Empty State */
+.playlistdetail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  gap: 12px;
+}
+
+.playlistdetail-empty p {
+  font-size: 18px;
+  font-weight: 500;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.playlistdetail-empty span {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Loading & Error */
+.playlistdetail-loading,
+.playlistdetail-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  font-size: 16px;
+  color: #9ca3af;
+}
+
+.playlistdetail-error {
+  color: #ef4444;
+}
+
+/* Scrollbar */
+.playlistdetail-songs::-webkit-scrollbar {
+  width: 8px;
+}
+
+.playlistdetail-songs::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.4);
+  border-radius: 9999px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .playlistdetail-info {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .playlistdetail-cover {
+    width: 150px;
+    height: 150px;
+  }
+
+  .playlistdetail-title {
+    font-size: 24px;
+  }
+}
